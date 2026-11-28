@@ -17,7 +17,7 @@
 
 | Area | Count | Reviewer needed |
 |---|---|---|
-| Illness entries (`src/data/illnesses/*.ts`) | 19 | Physician + paediatric nurse/paramedic |
+| Illness entries (`src/data/illnesses/*.ts`) | 25 | Physician + paediatric nurse/paramedic |
 | Symptom cards (`src/data/symptoms.ts`) | 51 | Clinician |
 | Care actions (`src/data/actions.ts`) | 45 | Clinician (especially harmful-action wording) |
 | Dictionary (`src/data/terms.ts`) | 25 | Clinician / educator |
