@@ -11,10 +11,13 @@ with a Learn Panel that explains the science as you play.
 
 ## ▶ Play it
 
+**https://alimdkax2-droid.github.io/pixel-doc/** — open it in any browser, no account or install needed.
+It is an installable offline PWA, so on a phone you can *Add to Home Screen* and play with no network.
+
 - **Locally:** `npm install && npm run dev` → http://127.0.0.1:5180
-- **Online:** this repo ships a GitHub Pages workflow. Enable *Settings → Pages → Source: GitHub Actions*
-  and every push to `main` publishes the game to `https://<your-username>.github.io/pixel-doc/`.
-  The production build is an installable offline PWA.
+- **How it deploys:** every push to `main` builds the game and publishes it with
+  `.github/workflows/deploy-pages.yml` (GitHub Pages, Actions source). The build uses a relative base,
+  so it works at `/pixel-doc/` as well as at a domain root.
 
 ---
 
