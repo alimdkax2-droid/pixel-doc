@@ -122,6 +122,9 @@ exported or deleted from Settings. The game never asks a player for their own sy
 
 ## Deployment
 
+- **One command:** `gh auth login` once, then `./scripts/publish.sh` — it creates the public repo, pushes
+  `main`, enables GitHub Pages (Actions source) and invites `odilovbj` as a collaborator. Override with
+  `REPO_NAME=… COLLABORATOR=… VISIBILITY=private ./scripts/publish.sh`.
 - **GitHub Pages:** `.github/workflows/deploy-pages.yml` builds and publishes on every push to `main`
   (enable *Settings → Pages → Source: GitHub Actions*). The build uses a relative base, so it works at
   `/pixel-doc/` as well as at a domain root.
