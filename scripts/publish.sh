@@ -9,16 +9,43 @@
 #
 set -euo pipefail
 
-REPO_NAME="${REPO_NAME:-pixel-doc}"
-COLLABORATOR="${COLLABORATOR:-odilovbj}"
-VISIBILITY="${VISIBILITY:-public}"
-
 info() { printf '\033[36m▸ %s\033[0m\n' "$1"; }
 ok()   { printf '\033[32m✓ %s\033[0m\n' "$1"; }
 die()  { printf '\033[31m✗ %s\033[0m\n' "$1" >&2; exit 1; }
 
-command -v gh >/dev/null 2>&1 || die "GitHub CLI (gh) is required: https://cli.github.com"
-gh auth status >/dev/null 2>&1 || die "Not logged in. Run: gh auth login"
+# Always run from the repository root, even if invoked from a sub-folder.
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "Not a git repository: $REPO_ROOT"
+
+REPO_NAME="${REPO_NAME:-pixel-doc}"
+COLLABORATOR="${COLLABORATOR:-odilovbj}"
+VISIBILITY="${VISIBILITY:-public}"
+
+manual() {
+  cat <<EOF
+
+  Manual route (no GitHub CLI needed):
+    1. Create a PUBLIC repo named "${REPO_NAME}": https://github.com/new
+       (leave "Add a README", .gitignore and licence UNCHECKED)
+    2. Run:
+         git remote add origin https://github.com/<your-username>/${REPO_NAME}.git
+         git push -u origin main
+    3. Repo → Settings → Pages → Source: "GitHub Actions"
+    4. Repo → Settings → Collaborators → Add people → ${COLLABORATOR} (Write)
+
+EOF
+}
+
+if ! command -v gh >/dev/null 2>&1; then
+  manual
+  die "GitHub CLI (gh) is not installed: https://cli.github.com"
+fi
+
+if ! gh auth status >/dev/null 2>&1; then
+  manual
+  die "Not logged in. Run 'gh auth login' first, then re-run this script."
+fi
 
 OWNER="$(gh api user --jq .login)"
 info "Authenticated as ${OWNER}"
