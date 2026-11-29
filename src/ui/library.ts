@@ -36,7 +36,7 @@ export function renderLibrary(params: Record<string, unknown>): void {
           if (!ill) return;
           if (!save.discovered.includes(ill.id)) {
             audio.sfx('error');
-            app.toast('Undiscovered. Meet this illness in a patient case first.', 'info');
+            app.toast('Meet this illness in a case first.', 'info');
             return;
           }
           openIllnessModal(ill);

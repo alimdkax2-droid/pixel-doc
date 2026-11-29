@@ -30,7 +30,7 @@ export function renderShop(params: Record<string, unknown>): void {
         <div>
           <p class="eyebrow">PENNY’S CORNER</p>
           <h1>Make the clinic yours</h1>
-          <p>Cosmetic clinic decorations only. No loot boxes, no paid currency, no power-ups. Coins come from learning.</p>
+          <p>Cosmetics only. No loot boxes, no real money.</p>
         </div>
         <div class="page-head__stats">
           <span class="chip chip--gold">🪙 ${save.coins} coins</span>
@@ -61,7 +61,7 @@ export function renderShop(params: Record<string, unknown>): void {
               </article>`;
             }).join('')}
           </div>
-          <p class="fineprint">Decorations are saved locally and shown in the hospital map immediately. No real-money purchases exist in this build.</p>
+          <p class="fineprint">Shown in the hub right away.</p>
         </section>
 
         <aside class="shop-side">
@@ -77,7 +77,7 @@ export function renderShop(params: Record<string, unknown>): void {
                 <span class="clinic-preview__sign">PIXEL GENERAL</span>
               </div>
             </div>
-            <p class="fineprint">Owned decorations are visible in the live hub map too.</p>
+            <p class="fineprint">Visible in the hub map.</p>
           </section>
           <section class="pxpanel">
             <h2>How to earn coins</h2>
@@ -102,14 +102,14 @@ export function renderShop(params: Record<string, unknown>): void {
       if (ownItem(item.id)) return;
       if (!spendCoins(item.price)) {
         audio.sfx('error');
-        app.toast(`You need ${item.price} 🪙. Complete another case to earn coins.`, 'error');
+        app.toast(`Need ${item.price} 🪙`, 'error');
         return;
       }
       addOwnedItem(item.id);
       audio.sfx('coin');
       const rect = btn.getBoundingClientRect();
       burst(rect.left + rect.width / 2, rect.top, { count: 10, symbols: ['🪙', '✦'] });
-      app.toast(`${item.name} placed in the clinic!`, 'success');
+      app.toast(`${item.name} placed ✓`, 'success');
       app.refreshHud();
       renderShop(params);
     });

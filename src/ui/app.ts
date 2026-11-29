@@ -168,7 +168,7 @@ export function initApp(): void {
     });
     hudEl.querySelector<HTMLElement>('[data-hud="settings"]')?.addEventListener('click', () => getApp().go('settings'));
     hudEl.querySelector<HTMLElement>('[data-hud="gems"]')?.addEventListener('click', () => {
-      getApp().toast('Gems are earned from 3-star cases, S-ranks and missions.', 'info');
+      getApp().toast('Gems come from 3-star cases and missions.', 'info');
       audio.sfx('gem');
     });
   }

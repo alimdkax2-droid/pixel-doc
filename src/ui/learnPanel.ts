@@ -36,8 +36,8 @@ export function initLearnPanel(overlays: HTMLElement): void {
       current = {
         kind: 'custom',
         title: 'The Learn Panel',
-        simple: 'Tap a symptom, a tool or a word during a case, and an explanation appears here.',
-        detailed: 'Every card is short on purpose. Use “More” for the detailed version. Words you discover are saved in the Library.',
+        simple: 'Tap a symptom, tool or word to read about it.',
+        detailed: 'Use “More” for detail. New words are saved in the Library.',
         tip: 'Curiosity is a clinical skill. Ask “why?” often.',
       };
     }
@@ -137,7 +137,7 @@ function escapeHtml(s: string): string {
 }
 
 function learnHtml(): string {
-  if (!current) return '<p class="learn-panel__empty">Tap a clue or a medical word to learn about it.</p>';
+  if (!current) return '<p class="learn-panel__empty">Tap a clue or word.</p>';
   let title = '';
   let simple = '';
   let detailed = '';
@@ -209,7 +209,7 @@ function learnHtml(): string {
 function wordsHtml(): string {
   const unique = [...new Set([...context.terms, ...TERMS.slice(0, 8).map((t) => t.id)])];
   return `
-    <p class="learn-panel__hintline">Words from this case and the starter dictionary. Tap one to read it.</p>
+    <p class="learn-panel__hintline">Tap a word to read it.</p>
     <div class="wordgrid">
       ${unique.map((id) => {
         const t = getTerm(id);
@@ -220,7 +220,7 @@ function wordsHtml(): string {
 }
 
 function notesHtml(): string {
-  if (context.notes.length === 0) return '<p class="learn-panel__empty">No clues recorded yet. Observe the patient, ask questions and use a tool.</p>';
+  if (context.notes.length === 0) return '<p class="learn-panel__empty">No clues yet.</p>';
   return `<ul class="notelist">${context.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
 }
 

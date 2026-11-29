@@ -42,7 +42,7 @@ export function renderTitle(params: Record<string, unknown>): () => void {
           <button class="btn btn--ghost btn--small" id="how-to">How to play</button>
           <button class="btn btn--ghost btn--small" id="title-settings">Settings</button>
         </div>
-        <p class="title-disclaimer">A fictional educational game for young learners. Not medical advice.</p>
+        <p class="title-disclaimer">Fictional educational game. Not medical advice.</p>
       </div>
       <div class="title-ground" aria-hidden="true">
         <canvas id="title-ground-canvas" width="200" height="44"></canvas>
@@ -52,11 +52,11 @@ export function renderTitle(params: Record<string, unknown>): () => void {
       <div class="modal pxpanel">
         <div class="modal__head"><h2>Your first shift</h2><button class="modal__close" aria-label="Close">✕</button></div>
         <div class="howto-grid">
-          <div class="howto-card"><span>👀</span><h3>1. Observe</h3><p>Tap the glowing spots on the patient to collect clues. Every clue goes into the chart.</p></div>
-          <div class="howto-card"><span>💬</span><h3>2. Ask & examine</h3><p>Interview the patient, then use tools like a thermometer or stethoscope. Stay kind.</p></div>
-          <div class="howto-card"><span>🧠</span><h3>3. Diagnose & care</h3><p>Compare the look-alike illnesses, choose a diagnosis, and pick safe, approved care.</p></div>
+          <div class="howto-card"><span>👀</span><h3>1. Observe</h3><p>Tap the glowing spots for clues.</p></div>
+          <div class="howto-card"><span>💬</span><h3>2. Ask & examine</h3><p>Ask questions, then use your tools.</p></div>
+          <div class="howto-card"><span>🧠</span><h3>3. Diagnose & care</h3><p>Pick the diagnosis, then safe care.</p></div>
         </div>
-        <p class="modal__note">This is a game. In a real emergency, call your local emergency number first.</p>
+        <p class="modal__note">A game. In a real emergency, call your local emergency number.</p>
         <button class="btn btn--primary" id="howto-go">Start my shift →</button>
       </div>
     </div>

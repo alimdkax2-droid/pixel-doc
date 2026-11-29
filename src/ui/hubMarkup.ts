@@ -11,7 +11,7 @@ export function hubHeaderHtml(rankName: string, save: PlayerSave, xpToNext: numb
       <div>
         <p class="eyebrow">PIXEL GENERAL HOSPITAL</p>
         <h1>Good ${greeting}, Doctor!</h1>
-        <p class="hub-head__sub">Dr. Byte has left your shift notes. Ten minutes of curiosity can teach you something that lasts.</p>
+        <p class="hub-head__sub">Ten minutes of curiosity goes a long way.</p>
       </div>
       <div class="hub-head__side">
         <div class="hub-chip"><span>🎓</span><div><b>${rankName}</b><small>${xpToNext ? `${Math.max(0, xpToNext - save.xp)} XP to next rank` : 'Top rank reached'}</small></div></div>
@@ -29,7 +29,7 @@ export function hubHospitalHtml(): string {
     <section class="pxpanel hospital" aria-label="Pixel General Hospital map">
       <div class="hospital__bar">
         <span class="chip chip--gold">🏥 Live hospital map</span>
-        <span class="hospital__hint">Click a room · rooms unlock as you rank up</span>
+        <span class="hospital__hint">Click a room</span>
       </div>
       <div class="hospital__body">
         <div class="hospital__roof" aria-hidden="true">
@@ -92,13 +92,13 @@ export function hubSideHtml(save: PlayerSave): string {
         <div class="deptlist">
           ${DEPARTMENTS.slice(0, 6).map((d) => `<button class="dept" data-dept-start="${d}"><span>${iconFor(d)}</span>${DEPARTMENT_LABEL[d] ?? d}</button>`).join('')}
         </div>
-        <p class="fineprint">Cases are generated from a curated, review-gated knowledge base. AI never changes medical truth.</p>
+        <p class="fineprint">Curated cases. AI never changes the medicine.</p>
       </section>
       <section class="pxpanel progress-card">
         <h2>Your next reward</h2>
         ${nextMilestone(save.casesCompleted)}
         <div class="progress-card__bar"><i style="width:${Math.min(100, (save.casesCompleted % 5) * 20)}%"></i></div>
-        <p class="fineprint">No streaks to lose. No timers. Play when you want to learn.</p>
+        <p class="fineprint">No streaks. No timers.</p>
       </section>
     </div>
   `;
@@ -116,7 +116,7 @@ function iconFor(d: string): string {
 export function hubFootHtml(): string {
   return `
     <footer class="hub-foot">
-      <span>Educational fiction · content marked <b>DRAFT</b> awaits clinician review</span>
+      <span>Fiction · <b>DRAFT</b> until clinician review</span>
       <button class="linkbtn" id="admin-link">🛠️ Admin Case Studio</button>
     </footer>
   `;

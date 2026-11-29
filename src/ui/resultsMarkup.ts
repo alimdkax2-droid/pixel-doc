@@ -30,7 +30,7 @@ export function buildQuiz(patientCase: PatientCase): Quiz {
   const rng = createRng(patientCase.seed + 99);
   const options = shuffle(rng, [correct, ...shuffle(rng, wrong).slice(0, 2)]);
   return {
-    question: `For ${illness?.name ?? patientCase.illnessName}, which step is part of safe, approved care?`,
+    question: `Which step is part of safe care for ${illness?.name ?? patientCase.illnessName}?`,
     options,
     correct,
     explanation: illness?.teaching.simple ?? 'Safe care comes from the reviewed knowledge base.',
@@ -83,7 +83,7 @@ export function resultsGridHtml(d: ResultsData): string {
           <div class="reward reward--coin" id="coin-target"><span>🪙</span><b id="coin-num">0</b><small>coins</small></div>
           <div class="reward reward--gem"><span>💎</span><b id="gem-num">0</b><small>gems</small></div>
         </div>
-        ${reward.failed ? '<p class="fineprint">Failed cases still teach: half XP and a “Learn from this” coin reward.</p>' : ''}
+        ${reward.failed ? '<p class="fineprint">Failed cases still teach: half XP plus coins.</p>' : ''}
         ${firstTime ? '<p class="chip chip--violet">New illness discovered!</p>' : ''}
       </section>
 
@@ -114,7 +114,7 @@ export function resultsGridHtml(d: ResultsData): string {
               return `<li><span>${a.icon}</span><div><b>${escapeHtml(a.label)}</b><small>${escapeHtml(a.detail)}</small></div></li>`;
             }).join('')}
           </ul>
-          <p class="fineprint">Doses and prescriptions are never shown: this game teaches concepts, not treatment instructions.</p>
+          <p class="fineprint">Concepts only. No doses.</p>
         </div>
       </section>
     </div>
@@ -150,7 +150,7 @@ export function resultsActionsHtml(d: ResultsData): string {
           ? '<button class="btn btn--primary" id="finish-run">Finish the run →</button>'
           : '<button class="btn btn--primary" id="new-case">New patient →</button>'}
     </div>
-    <p class="fineprint">Fictional educational case. Not medical advice. No personal health data was collected.</p>
+    <p class="fineprint">Fiction · not medical advice · no personal data.</p>
   `;
 }
 

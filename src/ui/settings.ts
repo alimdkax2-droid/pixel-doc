@@ -36,7 +36,7 @@ export function renderSettings(params: Record<string, unknown>): void {
   body.querySelector<HTMLInputElement>('#set-motion')?.addEventListener('change', (e) => {
     applySettings({ reduceMotion: (e.target as HTMLInputElement).checked });
     audio.sfx('click');
-    app.toast((e.target as HTMLInputElement).checked ? 'Reduced motion on. Animations will be calmer.' : 'Full motion on.', 'info');
+    app.toast((e.target as HTMLInputElement).checked ? 'Reduced motion on.' : 'Full motion on.', 'info');
   });
   body.querySelector<HTMLInputElement>('#set-dyslexia')?.addEventListener('change', (e) => {
     applySettings({ dyslexiaFont: (e.target as HTMLInputElement).checked });
@@ -55,7 +55,7 @@ export function renderSettings(params: Record<string, unknown>): void {
       syncAudio();
       audio.sfx('success');
       audio.sfx('coin');
-      app.toast('Sound test played. If you heard nothing, check the mute switch or device volume.', 'info');
+      app.toast('Sound test played.', 'info');
     });
   });
   body.querySelector<HTMLElement>('#export-data')?.addEventListener('click', () => {
@@ -86,7 +86,7 @@ export function renderSettings(params: Record<string, unknown>): void {
       resetProgress();
       layer.remove();
       confetti();
-      app.toast('Progress reset. A fresh whiteboard awaits.', 'info');
+      app.toast('Progress reset.', 'info');
       app.refreshHud();
       app.go('hub');
     });

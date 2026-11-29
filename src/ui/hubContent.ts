@@ -12,7 +12,7 @@ export function academyMission(): Mission {
     seed,
     typeId: 'quick_check',
     title: 'Academy: First Aid',
-    description: 'Practise everyday first-aid cases: a small cut, sunburn and a cold. Real skills, gentle stakes.',
+    description: 'A cut, sunburn and a cold.',
     difficulty: 1,
     objectives: [{ id: 'cases', label: 'Complete first-aid cases', target: 3, icon: '🎓' }],
     caseRequests: [
@@ -35,7 +35,7 @@ export function erMission(): Mission {
     seed,
     typeId: 'quick_check',
     title: 'ER Bay: Urgent Cases',
-    description: 'An asthma attack and a low-blood-sugar case. Stabilise first, then reason. Call-for-help choices matter.',
+    description: 'Asthma and low blood sugar.',
     difficulty: 2,
     objectives: [{ id: 'safe_cases', label: 'Handle urgent cases safely', target: 2, icon: '🚑' }],
     caseRequests: [
@@ -87,7 +87,7 @@ export function departmentIcon(d: string): string {
 
 export function nextMilestone(cases: number): string {
   const next = (Math.floor(cases / 5) + 1) * 5;
-  return `<p class="progress-card__next"><span>🎁</span> <b>${next - cases} more case${next - cases === 1 ? '' : 's'}</b> until a clinic decoration token</p>`;
+  return `<p class="progress-card__next"><span>🎁</span> <b>${next - cases} more case${next - cases === 1 ? '' : 's'}</b> for a decoration</p>`;
 }
 
 export const DR_BYTE_TIPS = [

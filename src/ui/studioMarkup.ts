@@ -27,7 +27,7 @@ export function studioShell(status: StudioStatus | null, offline: boolean): stri
         <div>
           <p class="eyebrow">ADMIN CASE STUDIO</p>
           <h1>AI proposes. Rules decide.</h1>
-          <p>Generate a structured fictional case draft, validate it against the curated knowledge base, then require a named human reviewer before anything reaches players.</p>
+          <p>Draft → validate → human review → publish.</p>
         </div>
         <div class="page-head__stats">
           <span class="chip ${status?.providerConfigured ? 'chip--teal' : 'chip--gold'}">provider: ${escapeHtml(status?.provider ?? 'local mock')}</span>
@@ -38,7 +38,7 @@ export function studioShell(status: StudioStatus | null, offline: boolean): stri
 
       <div class="studio-banner pxpanel">
         <span>🛡️</span>
-        <p><b>Review gate:</b> draft → validated → approved → published. A generated draft can never publish itself. Model output may only rewrite flavour (name, story, wording); symptoms, vitals, diagnosis, care actions and teaching content always come from the curated KB.</p>
+        <p><b>Review gate:</b> a draft can never publish itself. Models rewrite flavour only; medical facts come from the curated KB.</p>
       </div>
 
       <section id="studio-auth"></section>
@@ -71,7 +71,7 @@ export function workspaceHtml(): string {
     <div class="studio-grid">
       <section class="pxpanel studio-generator">
         <h2>1 · Generate a draft</h2>
-        <p class="fineprint">The provider receives only the approved illness id and curated fields. No player data is sent.</p>
+        <p class="fineprint">No player data is sent.</p>
         <label class="studio-field">Curated illness
           <select id="studio-illness">
             ${ILLNESSES.map((ill) => `<option value="${ill.id}">${escapeHtml(ill.name)} · ${ill.department} · D${ill.difficulty}</option>`).join('')}
@@ -155,7 +155,7 @@ export function draftHtml(draft: CaseDraft, validation: DraftValidation | null):
         <button class="btn btn--ghost btn--small" id="studio-approve">Approve as reviewed</button>
         <button class="btn btn--primary btn--small" id="studio-publish" ${draft.status === 'approved' ? '' : 'disabled'}>Publish to ward</button>
       </div>
-      <p class="fineprint">Publish is enabled only after a named human approval. Published cases appear as a Studio Case mission in the Endless Ward.</p>
+      <p class="fineprint">A named human must approve. Published cases appear in the Ward.</p>
     </div>
   `;
 }

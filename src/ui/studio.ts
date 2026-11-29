@@ -67,10 +67,10 @@ export function renderStudio(params: Record<string, unknown>): void {
       if (password === 'pixeldoc-demo') {
         authed = true;
         audit.unshift({ at: new Date().toISOString(), action: 'login', actor: 'offline-demo', result: 'success (local)' });
-        app.toast('Signed in with the offline demo provider. Server validation is simulated locally.', 'info');
+        app.toast('Offline demo mode. Validation is simulated.', 'info');
         draw();
       } else {
-        app.toast('Wrong demo password. Use pixeldoc-demo while offline.', 'error');
+        app.toast('Wrong password. Try pixeldoc-demo.', 'error');
       }
       return;
     }
@@ -86,11 +86,11 @@ export function renderStudio(params: Record<string, unknown>): void {
       token = data.token;
       authed = true;
       audio.sfx('unlock');
-      app.toast(data.demoMode ? 'Signed in. Demo admin mode — set ADMIN_PASSWORD for production.' : 'Signed in as admin.', 'success');
+      app.toast(data.demoMode ? 'Signed in (demo mode).' : 'Signed in as admin.', 'success');
       draw();
     } catch {
       offline = true;
-      app.toast('Studio API unreachable. Switched to the offline demo provider.', 'error');
+      app.toast('API unreachable. Offline provider on.', 'error');
       draw();
     }
   }
@@ -152,7 +152,7 @@ export function renderStudio(params: Record<string, unknown>): void {
         renderDraft();
       } catch {
         offline = true;
-        app.toast('API unreachable mid-request. Falling back to the local mock provider.', 'error');
+        app.toast('API lost. Local mock provider on.', 'error');
         draw();
       }
     }
@@ -216,7 +216,7 @@ export function renderStudio(params: Record<string, unknown>): void {
         if (data.validation?.draft) draft = data.validation.draft;
         if (code === 200) {
           audio.sfx('success');
-          app.toast('Server validation passed. Status: validated.', 'success');
+          app.toast('Validated.', 'success');
         } else {
           audio.sfx('error');
           app.toast(data.error ?? data.validation?.errors[0] ?? 'Validation failed.', 'error');

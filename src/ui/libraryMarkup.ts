@@ -10,7 +10,7 @@ export function libraryPageHtml(save: PlayerSave): string {
         <div>
           <p class="eyebrow">LIBRARY</p>
           <h1>Your medical collection</h1>
-          <p>Every case adds to your knowledge. Undiscovered illnesses stay silhouetted until you meet them on the ward.</p>
+          <p>Meet an illness to unlock its card.</p>
         </div>
         <div class="page-head__stats">
           <span class="chip chip--teal">🦠 ${save.discovered.length}/${ILLNESSES.length} illnesses</span>
@@ -44,7 +44,7 @@ export function collectionHtml(save: PlayerSave, filter: 'all' | 'found' | 'unkn
           <span class="illness-card__icon">${found ? deptIcon(ill) : '❓'}</span>
           <span class="illness-card__body">
             <b>${found ? escapeHtml(ill.name) : '???'}</b>
-            <small>${found ? DEPARTMENT_LABEL[ill.department] ?? ill.department : 'Not yet discovered'}</small>
+            <small>${found ? DEPARTMENT_LABEL[ill.department] ?? ill.department : 'Undiscovered'}</small>
             <span class="mastery" title="Mastery ${mastery}/5">${'🩺'.repeat(Math.max(0, mastery)) || (found ? 'new' : '')}</span>
           </span>
         </button>`;

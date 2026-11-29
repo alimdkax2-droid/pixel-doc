@@ -3,9 +3,9 @@ import { missionCard } from './hubContent';
 import { missionWithDraft } from '../systems/missions';
 
 export const MODIFIER_INFO: Record<string, { name: string; detail: string }> = {
-  kindness_first: { name: 'Kindness First', detail: 'Bedside manner counts extra. The medical truth is unchanged.' },
-  mystery_notes: { name: 'Mystery Notes', detail: 'Clues arrive as collectible evidence cards. The medicine is unchanged.' },
-  foggy_chart: { name: 'Foggy Chart', detail: 'One non-critical history detail stays hidden until you ask the right question.' },
+  kindness_first: { name: 'Kindness First', detail: 'Kindness scores extra.' },
+  mystery_notes: { name: 'Mystery Notes', detail: 'Clues come as evidence cards.' },
+  foggy_chart: { name: 'Foggy Chart', detail: 'One history detail stays hidden.' },
 };
 
 export function wardHtml(
@@ -22,7 +22,7 @@ export function wardHtml(
         <div>
           <p class="eyebrow">ENDLESS WARD</p>
           <h1>A fresh shift, every time</h1>
-          <p>Seeded missions with clear objectives, safe modifiers and transparent rewards. Same seed, same run. Pause and resume whenever you like.</p>
+          <p>Seeded runs. Pause anytime.</p>
         </div>
         <div class="page-head__stats">
           <span class="chip chip--violet">🎲 seed ${seed}</span>
@@ -37,7 +37,7 @@ export function wardHtml(
           <div class="resume-card__main">
             <p class="eyebrow">${run.completed ? 'RUN COMPLETE' : 'RUN IN PROGRESS'}</p>
             <h2>${run.title}</h2>
-            <p>${run.completed ? 'Every encounter is finished. Claim your run reward and start a new shift.' : `Encounter ${Math.min(run.encounterIndex + 1, run.encounterCount)} of ${run.encounterCount}. Your objectives are saved.`}</p>
+            <p>${run.completed ? 'All encounters done. Claim your reward.' : `Encounter ${Math.min(run.encounterIndex + 1, run.encounterCount)} of ${run.encounterCount} saved.`}</p>
             <div class="resume-card__objectives">
               ${(resumeMission?.objectives ?? []).map((o) => {
                 const val = run.objectiveProgress[o.id] ?? 0;
@@ -76,7 +76,7 @@ export function wardHtml(
 
       <section class="pxpanel modifiers">
         <h2>Mission modifiers</h2>
-        <p class="fineprint">Modifiers change the challenge, never the medical truth. A harmful action can never become correct.</p>
+        <p class="fineprint">Modifiers change the challenge, never the medicine.</p>
         <div class="modifier-grid">
           ${Object.entries(MODIFIER_INFO).map(([, m]) => `<div class="modifier"><b>${m.name}</b><p>${m.detail}</p></div>`).join('')}
         </div>

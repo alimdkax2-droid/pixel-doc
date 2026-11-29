@@ -118,7 +118,7 @@ export function renderHub(params: Record<string, unknown>): () => void {
     btn.addEventListener('click', () => {
       if (locked) {
         audio.sfx('error');
-        app.toast(`Locked: reach ${room.rankRequired} to open ${room.name}. Keep completing cases to earn XP.`, 'error');
+        app.toast(`Locked · reach ${room.rankRequired}`, 'error');
         return;
       }
       audio.sfx('confirm');

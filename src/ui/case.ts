@@ -243,7 +243,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     if (clues.length === 0) {
       const already = allClues.find((c) => c.region === region);
       if (already) openLearn({ kind: 'symptom', id: already.symptomId });
-      app.toast('You already recorded this observation.', 'info');
+      app.toast('Already recorded.', 'info');
       return;
     }
     for (const c of clues) state.found.add(c.id);
@@ -259,7 +259,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         [...new Set(patientCase.clues.filter((c) => state.found.has(c.id)).map((c) => c.symptomId))],
         [...state.found].map((id) => patientCase.clues.find((c) => c.id === id)?.label ?? '').filter(Boolean),
       );
-      app.toast(`Clue recorded: ${first.label} — tap 💡 to read about it.`, 'success');
+      app.toast(`Clue: ${first.label}`, 'success');
     }
     renderChart();
     if (state.step === 'observe') renderStage();
@@ -319,7 +319,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     chart.innerHTML = `
       <div class="chart__section">
         <h3>Vitals</h3>
-        ${vitals.length ? `<div class="vital-list">${vitals.join('')}</div>` : '<p class="chart__empty">Use examination tools to measure vitals.</p>'}
+        ${vitals.length ? `<div class="vital-list">${vitals.join('')}</div>` : '<p class="chart__empty">Use a tool to measure vitals.</p>'}
       </div>
       <div class="chart__section">
         <h3>Clues <span class="chart__count">${keyCluesFound()}/${patientCase.keyClueIds.length} key</span></h3>
@@ -330,11 +330,11 @@ export function renderCase(params: Record<string, unknown>): () => void {
               <span>${escapeHtml(c.label)}</span>
             </button>
             <small>${escapeHtml(c.source)}</small>
-          </li>`).join('')}</ul>` : '<p class="chart__empty">No clues yet. Tap the glowing spots on the patient.</p>'}
+          </li>`).join('')}</ul>` : '<p class="chart__empty">No clues yet.</p>'}
       </div>
       <div class="chart__section">
         <h3>Interview</h3>
-        ${state.answers.length ? `<ul class="answerlist">${state.answers.map((a) => `<li><b>${a.category}</b> ${escapeHtml(a.answer)}</li>`).join('')}</ul>` : '<p class="chart__empty">No questions asked yet.</p>'}
+        ${state.answers.length ? `<ul class="answerlist">${state.answers.map((a) => `<li><b>${a.category}</b> ${escapeHtml(a.answer)}</li>`).join('')}</ul>` : '<p class="chart__empty">No questions yet.</p>'}
       </div>
       ${state.empathy.size > 0 ? `<div class="chart__section"><h3>Care & trust</h3><div class="empathychips">${[...state.empathy].map((e) => `<span class="chip chip--teal">${EMPATHY.find((x) => x.id === e)?.icon ?? '🤝'} ${escapeHtml(getAction(e).label)}</span>`).join('')}</div></div>` : ''}
       <div class="chart__section chart__section--meta">
@@ -403,19 +403,19 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <div><p class="eyebrow">STEP 1 · OBSERVE</p><h2>Look before you touch</h2></div>
         <span class="stage-progress">${found.length}/${observationClues.length} observations</span>
       </div>
-      <p class="stage-lede">${escapeHtml(patientCase.patient.name)} says: “${escapeHtml(patientCase.patient.backstory)}” Tap the glowing spots on the patient to record what you see.</p>
+      <p class="stage-lede">${escapeHtml(patientCase.patient.name)}: “${escapeHtml(patientCase.patient.backstory)}”</p>
       <div class="observe-grid">
         ${found.length ? found.map((c) => `
           <button class="observe-card" data-learn-clue="${c.id}">
             <span class="observe-card__icon">${getSymptomIcon(c.symptomId)}</span>
             <b>${escapeHtml(c.label)}</b>
             <small>${escapeHtml(c.detail)}</small>
-            <i>Tap to learn →</i>
-          </button>`).join('') : '<div class="stage-empty">🔍 The patient is waiting. Try the face, chest, hands and skin.</div>'}
+            <i>Learn →</i>
+          </button>`).join('') : '<div class="stage-empty">🔍 Tap the glowing spots.</div>'}
       </div>
       <div class="stage-actions">
-        <button class="btn btn--ghost" data-goto="interview">Next: interview the patient →</button>
-        <button class="btn btn--primary" data-goto="examine">Next: use a tool →</button>
+        <button class="btn btn--ghost" data-goto="interview">Interview →</button>
+        <button class="btn btn--primary" data-goto="examine">Use a tool →</button>
       </div>
     `;
   }
@@ -427,7 +427,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <div><p class="eyebrow">STEP 2 · INTERVIEW</p><h2>Ask, listen, respect</h2></div>
         <span class="stage-progress">${state.asked.size}/5 questions</span>
       </div>
-      <p class="stage-lede">Ask one question at a time. Relevant answers add clues to the chart. Bedside actions build trust — and they are scored.</p>
+      <p class="stage-lede">One question at a time. Kindness counts.</p>
       <div class="interview-grid">
         ${patientCase.interview.map((entry) => `
           <button class="interview-card ${state.asked.has(entry.category) ? 'is-asked' : ''}" data-ask="${entry.category}" ${state.asked.has(entry.category) ? 'disabled' : ''}>
@@ -459,7 +459,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     renderStage();
     saveSnapshot();
     if (entry.key) {
-      app.toast('That answer revealed a key clue.', 'success');
+      app.toast('Key clue found.', 'success');
       burst(window.innerWidth / 2, window.innerHeight / 2, { count: 8, symbols: ['✦'] });
     }
   }
@@ -468,7 +468,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     if (state.empathy.has(id)) return;
     state.empathy.add(id);
     audio.sfx('success');
-    app.toast('Trust strengthened. Kindness is part of clinical care.', 'success');
+    app.toast('Trust +1', 'success');
     renderChart();
     renderStage();
     saveSnapshot();
@@ -500,7 +500,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <div><p class="eyebrow">STEP 3 · EXAMINE</p><h2>Tools reveal what eyes miss</h2></div>
         <span class="stage-progress">${state.toolsUsed.size}/${TOOLS.filter((t) => !t.minRank || unlocked).length} tools used</span>
       </div>
-      <p class="stage-lede">Tap a tool to examine the patient. Every result is written to the chart. You do not need to use every tool — but the right ones matter.</p>
+      <p class="stage-lede">Tap a tool. Results go to the chart.</p>
       <div class="tool-tray">
         ${TOOLS.map((tool) => {
           const locked = tool.minRank === 'resident' && !unlocked;
@@ -535,11 +535,11 @@ export function renderCase(params: Record<string, unknown>): () => void {
     if (!meta) return;
     if (meta.minRank === 'resident' && !rankAtLeast('resident')) {
       audio.sfx('error');
-      app.toast('The pulse oximeter unlocks at Resident rank. Keep learning to earn XP.', 'error');
+      app.toast('Unlocks at Resident.', 'error');
       return;
     }
     if (state.toolsUsed.has(tool)) {
-      app.toast('You have already recorded this tool’s result.', 'info');
+      app.toast('Already recorded.', 'info');
       audio.sfx('click');
       return;
     }
@@ -585,7 +585,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     state.toolResults.push(...results);
     audio.sfx('tool');
     showToolFx(meta.icon, meta.label);
-    app.toast(`${meta.label} recorded.`, 'success');
+    app.toast(`${meta.label} ✓`, 'success');
     renderChart();
     renderStage();
     saveSnapshot();
@@ -627,7 +627,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <div><p class="eyebrow">STEP 4 · DIAGNOSE</p><h2>Which story fits the clues?</h2></div>
         <span class="stage-progress">${found.length} clues · ${state.attempts} attempt${state.attempts === 1 ? '' : 's'}</span>
       </div>
-      <p class="stage-lede">Choose a clue chip, then tap a diagnosis card to connect them. Tap a card directly to select your diagnosis. Confidence changes the reward — calibration matters.</p>
+      <p class="stage-lede">Pick a card. Link clues to show your reasoning.</p>
       <div class="clue-chips">
         ${found.length ? found.map((c) => `<button class="clue-chip ${state.selectedClue === c.id ? 'is-selected' : ''}" data-clue-link="${c.id}">${c.key ? '★' : '•'} ${escapeHtml(c.label)} ${(state.clueLinks[c.id]?.length ?? 0) ? `<em>${state.clueLinks[c.id]?.length}</em>` : ''}</button>`).join('') : '<span class="stage-empty">No clues found yet — go back and observe.</span>'}
       </div>
@@ -650,8 +650,8 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <span>How sure are you?</span>
         ${(['unsure', 'fairly', 'certain'] as Confidence[]).map((c) => `<button class="confidence__btn ${state.confidence === c ? 'is-active' : ''}" data-confidence="${c}">${c === 'unsure' ? '🤔 Unsure' : c === 'fairly' ? '🙂 Fairly sure' : '😎 Certain'}</button>`).join('')}
       </div>
-      ${state.attempts > 0 && !correctPicked ? `<div class="feedback feedback--warn">Not quite. Compare the clues that do not fit. You can retry once${state.attempts >= 2 ? ' — the correct diagnosis is shown after this attempt.' : ''}.</div>` : ''}
-      ${state.attempts >= 2 && !correctPicked ? `<div class="feedback feedback--info">The correct diagnosis is <b>${escapeHtml(patientCase.illnessName)}</b>. Why? ${escapeHtml(illness?.teaching.simple ?? '')}</div>` : ''}
+      ${state.attempts > 0 && !correctPicked ? `<div class="feedback feedback--warn">Not quite. Check the clues that do not fit. One retry left.</div>` : ''}
+      ${state.attempts >= 2 && !correctPicked ? `<div class="feedback feedback--info">It is <b>${escapeHtml(patientCase.illnessName)}</b>. ${escapeHtml(illness?.teaching.simple ?? '')}</div>` : ''}
       ${state.diagnosisSubmitted && correctPicked ? `<div class="feedback feedback--good">Correct! <b>${escapeHtml(patientCase.illnessName)}</b>. ${escapeHtml(illness?.teaching.simple ?? '')}</div>` : ''}
       <div class="stage-actions">
         <button class="btn btn--ghost" data-goto="examine">← Back to examine</button>
@@ -673,17 +673,17 @@ export function renderCase(params: Record<string, unknown>): () => void {
       state.diagnosisSubmitted = true;
       audio.sfx('levelup');
       burst(window.innerWidth / 2, window.innerHeight / 2, { count: 18, symbols: ['⭐', '✦'] });
-      app.toast('Diagnosis confirmed! Now choose safe care.', 'success');
+      app.toast('Correct! Now choose care.', 'success');
       if (illness) openLearn({ kind: 'illness', id: illness.id });
     } else if (state.attempts >= 2) {
       state.diagnosisSubmitted = true;
       state.diagnosisId = patientCase.illnessId;
       audio.sfx('fail');
-      app.toast('It is a learning case: the correct diagnosis is now shown. Read why before choosing care.', 'error');
+      app.toast('Answer revealed. Read why, then choose care.', 'error');
       if (illness) openLearn({ kind: 'illness', id: illness.id });
     } else {
       audio.sfx('fail');
-      app.toast('Not quite — check which clues do not fit, then try once more.', 'error');
+      app.toast('Not quite. Try once more.', 'error');
       const stage = body.querySelector<HTMLElement>('#stage');
       if (stage) shake(stage);
     }
@@ -697,7 +697,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     state.clueLinks[clueId] = existing.includes(diagnosisId) ? existing : [...existing, diagnosisId];
     state.selectedClue = null;
     audio.sfx('confirm');
-    app.toast('Clue connected. This is your reasoning trail.', 'info');
+    app.toast('Clue linked.', 'info');
     renderStage();
   }
 
@@ -714,8 +714,8 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <div><p class="eyebrow">STEP 5 · CARE</p><h2>Choose up to three safe steps</h2></div>
         <span class="stage-progress">${state.carePicks.length}/3 chosen</span>
       </div>
-      <p class="stage-lede">Pick steps in the order you would do them. Harmful choices trigger a gentle safety pause. The game teaches the concept — never a real dose or prescription.</p>
-      ${!state.diagnosisSubmitted ? '<div class="feedback feedback--warn">Submit a diagnosis before choosing care. The care plan depends on what you think is happening.</div>' : ''}
+      <p class="stage-lede">Pick up to three steps, in order.</p>
+      ${!state.diagnosisSubmitted ? '<div class="feedback feedback--warn">Submit a diagnosis first.</div>' : ''}
       <div class="care-groups">
         ${kinds.map((kind) => {
           const actions = patientCase.careOptions.filter((id) => getAction(id).kind === kind.id);
@@ -741,7 +741,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         <button class="btn btn--ghost" data-clear-care ${!state.diagnosisSubmitted ? 'disabled' : ''}>Clear plan</button>
         <button class="btn btn--primary" data-confirm-care ${state.carePicks.length === 0 || !state.diagnosisSubmitted ? 'disabled' : ''}>Finish the case →</button>
       </div>
-      <p class="fineprint">In a real emergency, call your local emergency number first. This game is educational fiction.</p>
+      <p class="fineprint">Educational fiction. In a real emergency, call your local emergency number.</p>
     `;
   }
 
@@ -755,7 +755,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
       state.carePicks.splice(idx, 1);
       audio.sfx('back');
     } else if (state.carePicks.length >= 3) {
-      app.toast('You can choose up to three care steps. Remove one to swap it.', 'error');
+      app.toast('Max 3 steps. Remove one to swap.', 'error');
       audio.sfx('error');
       return;
     } else {
@@ -777,7 +777,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
           <h2 id="safety-title">Pause — that could make things worse</h2>
           <p>Dr. Byte is worried about this step:</p>
           <ul>${harmful.map((id) => `<li><b>${escapeHtml(getAction(id).label)}</b> — ${escapeHtml(getAction(id).detail)}</li>`).join('')}</ul>
-          <p class="fineprint">This is a fictional educational case. In real life, unsafe actions can cause harm.</p>
+          <p class="fineprint">Educational fiction. Unsafe steps can cause real harm.</p>
           <div class="modal__actions">
             <button class="btn btn--primary" data-safety="rethink">Let me rethink ✓</button>
             <button class="btn btn--ghost" data-safety="proceed">Use it anyway (teaching penalty)</button>
@@ -815,7 +815,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         const harmfulIds = new Set(grade.harmful);
         state.carePicks = state.carePicks.filter((id) => !harmfulIds.has(id));
         renderStage();
-        app.toast('Good catch. Replace that step with a safer option.', 'success');
+        app.toast('Good catch. Pick a safer step.', 'success');
         return;
       }
       state.harmfulPicks = grade.harmful.length;
@@ -865,7 +865,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     scene.setRecovered();
     audio.sfx('success');
     burst(window.innerWidth / 2, window.innerHeight / 2 - 80, { count: 20, symbols: ['❤️', '✦', '⭐'], spread: 120 });
-    app.toast('Case complete! Writing your learning report…', 'reward');
+    app.toast('Case complete!', 'reward');
     window.setTimeout(() => {
       app.go('results', {
         patientCase,
@@ -886,7 +886,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
       btn.addEventListener('click', () => {
         const next = btn.dataset.goto as Step;
         if (next === 'care' && !state.diagnosisSubmitted) {
-          app.toast('Submit a diagnosis before choosing care.', 'error');
+          app.toast('Diagnose first.', 'error');
           return;
         }
         audio.sfx('click');
@@ -941,7 +941,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
         state.selectedClue = state.selectedClue === id ? null : id;
         audio.sfx('click');
         renderStage();
-        if (state.selectedClue) app.toast('Now tap a diagnosis card to connect this clue.', 'info');
+        if (state.selectedClue) app.toast('Now tap a diagnosis card.', 'info');
       });
     });
     stage.querySelectorAll<HTMLElement>('[data-care]').forEach((btn) => {
@@ -976,12 +976,12 @@ export function renderCase(params: Record<string, unknown>): () => void {
     const costs = [5, 10, 15];
     const level = state.hints + 1;
     if (level > 3) {
-      app.toast('No more hints for this case. You have all three levels already.', 'info');
+      app.toast('All hints used.', 'info');
       return;
     }
     const cost = costs[level - 1] ?? 15;
     if (!spendCoins(cost)) {
-      app.toast(`Hints cost coins. You need ${cost} 🪙 for this hint.`, 'error');
+      app.toast(`Need ${cost} 🪙 for a hint.`, 'error');
       return;
     }
     state.hints = level;
@@ -1001,9 +1001,9 @@ export function renderCase(params: Record<string, unknown>): () => void {
       if (remove) {
         state.eliminated.add(remove);
         const ill = getIllness(remove);
-        app.toast(`Removed one wrong option: ${ill?.name ?? remove}.`, 'success');
+        app.toast(`Removed: ${ill?.name ?? remove}`, 'success');
       } else {
-        app.toast('No wrong options left to remove.', 'info');
+        app.toast('Nothing left to remove.', 'info');
       }
       renderStage();
     } else {
@@ -1011,10 +1011,10 @@ export function renderCase(params: Record<string, unknown>): () => void {
       if (missing) {
         state.found.add(missing);
         const clue = patientCase.clues.find((c) => c.id === missing);
-        app.toast(`Revealed a missed clue: ${clue?.label ?? 'clue'}.`, 'success');
+        app.toast(`Revealed: ${clue?.label ?? 'clue'}`, 'success');
         if (clue) openLearn({ kind: 'symptom', id: clue.symptomId });
       } else {
-        app.toast('You have already found every key clue. Trust your reasoning.', 'success');
+        app.toast('All key clues found.', 'success');
       }
       renderChart();
       renderStage();
@@ -1026,7 +1026,7 @@ export function renderCase(params: Record<string, unknown>): () => void {
     btn.addEventListener('click', () => {
       const next = btn.dataset.step as Step;
       if (next === 'care' && !state.diagnosisSubmitted) {
-        app.toast('Submit a diagnosis before choosing care.', 'error');
+        app.toast('Diagnose first.', 'error');
         return;
       }
       audio.sfx('click');
